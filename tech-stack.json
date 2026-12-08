@@ -1,0 +1,18 @@
+[
+    {"name": "Javascript", "items": ["React.js", "Node.js"]},
+    {"name": "C++", "items": ["Qt"]},
+    {"name": "Python", "items": ["Pytest", "FastAPI"]},
+    {"name": "Kotlin", "items": ["Jetpack Compose"]},
+    {"name": "Java", "items": ["Bootspring"]},
+    {"name": "Typescript"},
+    {"name": "Dart", "items": ["Flutter"]},
+    {"name": "HTML 5", "items": ["CSS 3", "Bootstrap"]},
+    {"name": "PHP", "items": ["Laravel"]},
+    {"name": "JSON", "items": ["MongoDB"]},
+    {"name": "Enviroments", "heading": true},
+    {"name": "Android Studio"},
+    {"name": "Docker"},
+    {"name": "PHPMyAdmin"},
+    {"name": "Arduino"},
+    {"name": "Keycloak"}
+]
