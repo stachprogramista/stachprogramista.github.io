@@ -64,7 +64,7 @@ async function getLanguagesHTML(languagesUrl) {
         };
 
         return `
-            <div class="languages-container">
+            <div class="languages-container${sortedLangs.length === 1 ? ' single-language' : ''}">
                 <img src="${getVectorLogoUrl(sortedLangs[0])}" class="main-lang" 
                      onerror="this.style.display='none'" alt="${sortedLangs[0]}">
                 <div class="secondary-langs">
@@ -77,7 +77,7 @@ async function getLanguagesHTML(languagesUrl) {
     }
 }
 async function personal_projects_page_script() {
-  
+    const projectList = document.querySelector('#project-list');
     const response = await fetch(`https://api.github.com/users/${username}/repos`);
     if (isRateLimitReached(response)) return;
     const repos = await response.json();
@@ -91,7 +91,7 @@ async function personal_projects_page_script() {
                     <p>${project.description || ''}</p>
                 </div>
             </div>`;
-        main.innerHTML += projectHTML;
+        projectList.innerHTML += projectHTML;
     }
 }
 function parseCotributionLink(apiLink){
@@ -100,6 +100,7 @@ function parseCotributionLink(apiLink){
     return resault
 }
 async function contributions_page_script() {
+    const projectList = document.querySelector('#project-list');
     async function getPublicContributions(username) {
         const repos = [];
         let page = 1;
@@ -125,7 +126,7 @@ async function contributions_page_script() {
     try {
         const contributions = await getPublicContributions(username);
         if (contributions.length === 0) {
-            main.innerHTML += "<div><p>Nothing here <b>yet</b></p></div>";
+            projectList.innerHTML += "<div><p>Nothing here <b>yet</b></p></div>";
         } else {
             for (const project of contributions) {
                 const langHTML = await getLanguagesHTML(project.langs_url);
@@ -137,11 +138,48 @@ async function contributions_page_script() {
                     <p>${project.description || ''}</p>
                 </div>
                     </div>`;
-                main.innerHTML += projectHTML;
+                projectList.innerHTML += projectHTML;
             }
         }
     } catch (error) {
         console.error('Error:', error);
+    }
+}
+async function my_skills_page_script() {
+    const technology = document.querySelector('#technology');
+    let techStack;
+    try {
+        const response = await fetch('tech-stack.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        techStack = await response.json();
+    } catch (error) {
+        console.error('Error loading tech stack:', error);
+        const message = document.createElement('li');
+        message.textContent = 'Unable to load tech stack.';
+        technology.appendChild(message);
+        return;
+    }
+
+    for (const entry of techStack) {
+        const item = document.createElement('li');
+        const heading = document.createElement(entry.heading ? 'h3' : 'h5');
+        heading.textContent = entry.name;
+        item.appendChild(heading);
+
+        if (entry.heading) {
+            item.style.gridColumn = 'span 2';
+            item.style.textAlign = 'center';
+        }
+        if (entry.items && entry.items.length) {
+            const list = document.createElement('ul');
+            for (const name of entry.items) {
+                const child = document.createElement('li');
+                child.textContent = name;
+                list.appendChild(child);
+            }
+            item.appendChild(list);
+        }
+        technology.appendChild(item);
     }
 }
 const nav = document.querySelector('nav');
@@ -165,5 +203,8 @@ switch (page) {
         break;
     case 'contributions':
         contributions_page_script()
+        break;
+    case 'my_skills':
+        my_skills_page_script();
         break;
 }

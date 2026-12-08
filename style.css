@@ -77,6 +77,29 @@ li {
     }
 }
 
+@property --shine-angle {
+    syntax: '<angle>';
+    initial-value: 135deg;
+    inherits: false;
+}
+
+@keyframes shine {
+    0% {
+        --shine-angle: 135deg;
+        box-shadow: 0 0 0 transparent;
+    }
+    90% {
+        --shine-angle: 315deg;
+        box-shadow: 0 0 0.1em rgba(255, 255, 255, 0.2);
+    }
+    100% {
+        --shine-angle: 300deg;
+        box-shadow: 0 0 0.1em rgba(255, 255, 255, 0.2);
+    }
+}
+
+
+
 /* Skills Section */
 #my_skills ul {
     list-style: none;
@@ -143,6 +166,12 @@ li {
     display: flex;
     gap: 5px;
     align-items: center;
+    flex: 0 0 7.5em;
+    width: 7.5em;
+}
+
+.languages-container.single-language .main-lang {
+    margin-inline: auto;
 }
 
 .main-lang {
@@ -258,7 +287,7 @@ li {
     #personal_projects {
         display: grid;
         grid-template-columns: 1fr;
-        grid-template-rows: 3em;
+        grid-template-rows: minmax(0, 1fr);
         grid-auto-rows:auto;
         gap: var(--spacing-base);
         padding: var(--spacing-base);
@@ -377,8 +406,7 @@ li {
     #personal_projects {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        grid-template-rows: 3em;
-        grid-auto-rows: 12em;
+        grid-template-rows: minmax(0, 1fr);
         gap: var(--spacing-base);
         padding: var(--spacing-base);
         overflow-y: scroll;
@@ -387,9 +415,16 @@ li {
 
     }
 
-    #contributions h1,
-    #personal_projects h1{
-        grid-column: span 2;
+    .project-list {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(100%, 72rem);
+        grid-template-rows: auto;
+        grid-auto-rows: 12em;
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-color: var(--bg-dark) var(--bg-medium);
+        scrollbar-width: thin;
     }
 
     #my_skills {
@@ -506,7 +541,41 @@ li {
     margin-bottom: 20px;
     padding: 10px;
     }
-    .list_hover li:hover {
-        border: solid var(--text-light) 1px;
-    }
+}
+
+.project-card {
+    background-color: var(--bg-dark);
+    border: 1px solid transparent;
+    border-radius: 1em;
+    box-sizing: border-box;
+    corner-shape: bevel;
+}
+
+.project-list {
+    display: grid;
+    align-content: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-base);
+    row-gap: var(--spacing-small);
+}
+
+.project-list > .main_header {
+    grid-column: 1 / -1;
+    margin: 0;
+    line-height: 1;
+}
+
+.project-card:hover,
+.list_hover li:hover {
+    background:
+        linear-gradient(var(--bg-dark), var(--bg-dark)) padding-box,
+        linear-gradient(var(--shine-angle), black 0%, white 15%, rgb(200, 200, 200) 25%, black 40%) border-box;
+    animation: shine 400ms ease-out forwards;
+}
+
+.project-list div:not(.project-card) {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
 }
