@@ -356,6 +356,83 @@ li {
         display: grid;
         grid-template-columns: var(--size-nav) repeat(5, 1fr);
         column-gap: 2rem;
+        position: relative;
+        isolation: isolate;
+        --fr: calc((100% - var(--size-nav) - 10rem) / 5);
+        --i-left: 0;
+        --i-width: 4em;
+        --i-radius: 0 1em 0 0 / 0 3em 0 0;
+    }
+
+    nav::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        height: var(--size-nav);
+        left: var(--i-left);
+        width: var(--i-width);
+        background-color: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 -2px 0 var(--accent-color);
+        border-radius: var(--i-radius);
+        corner-shape: bevel;
+        transition: left 0.3s ease, width 0.3s ease, border-radius 0.3s ease;
+    }
+
+    /* Column k starts at the logo column, k-1 gaps and k-2 fr units. */
+    nav:has(> .current_page:nth-child(2)) {
+        --i-left: calc(var(--size-nav) + 2rem);
+        --i-width: var(--fr);
+        --i-radius: 1em 1em 0 0 / 3em 3em 0 0;
+    }
+
+    nav:has(> .current_page:nth-child(3)) {
+        --i-left: calc(var(--size-nav) + 4rem + var(--fr));
+        --i-width: var(--fr);
+        --i-radius: 1em 1em 0 0 / 3em 3em 0 0;
+    }
+
+    nav:has(> .current_page:nth-child(4)) {
+        --i-left: calc(var(--size-nav) + 6rem + 2 * var(--fr));
+        --i-width: var(--fr);
+        --i-radius: 1em 1em 0 0 / 3em 3em 0 0;
+    }
+
+    nav:has(> .current_page:nth-child(5)) {
+        --i-left: calc(var(--size-nav) + 8rem + 3 * var(--fr));
+        --i-width: var(--fr);
+        --i-radius: 1em 1em 0 0 / 3em 3em 0 0;
+    }
+
+    /* Declared after the current-page rules so hover overrides them. */
+    nav:has(> :nth-child(1):hover) {
+        --i-left: 0;
+        --i-width: 4em;
+        --i-radius: 0 1em 0 0 / 0 3em 0 0;
+    }
+
+    nav:has(> :nth-child(2):hover) {
+        --i-left: calc(var(--size-nav) + 2rem);
+        --i-width: var(--fr);
+        --i-radius: 1em 1em 0 0 / 3em 3em 0 0;
+    }
+
+    nav:has(> :nth-child(3):hover) {
+        --i-left: calc(var(--size-nav) + 4rem + var(--fr));
+        --i-width: var(--fr);
+        --i-radius: 1em 1em 0 0 / 3em 3em 0 0;
+    }
+
+    nav:has(> :nth-child(4):hover) {
+        --i-left: calc(var(--size-nav) + 6rem + 2 * var(--fr));
+        --i-width: var(--fr);
+        --i-radius: 1em 1em 0 0 / 3em 3em 0 0;
+    }
+
+    nav:has(> :nth-child(5):hover) {
+        --i-left: calc(var(--size-nav) + 8rem + 3 * var(--fr));
+        --i-width: var(--fr);
+        --i-radius: 1em 1em 0 0 / 3em 3em 0 0;
     }
 
     nav div {
@@ -386,7 +463,7 @@ li {
     .current_home_page {
         background-color: var(--bg-dark);
         width: 4em;
-        border-radius:  0 1em 0 0 / 0 3em 0 0;
+        border-radius: 0 1em 0 0 / 0 3em 0 0;
         corner-shape: bevel;
     }
 
